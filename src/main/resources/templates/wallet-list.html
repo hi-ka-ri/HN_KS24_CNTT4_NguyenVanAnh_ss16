@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách ví</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center">Danh sách Wallet</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Số dư</th>
+    </tr>
+
+    <tr th:each="w : ${wallets}">
+        <td th:text="${w.id}"></td>
+        <td th:text="${w.balance}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
